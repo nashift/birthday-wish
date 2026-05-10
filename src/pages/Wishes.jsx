@@ -175,6 +175,23 @@ export default function Wishes() {
       </div>
 
       <NavDots />
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1 }}
+        style={{
+          position: 'absolute',
+          bottom: '0.5rem',
+          width: '100%',
+          textAlign: 'center',
+          zIndex: 10
+        }}
+      >
+        <p style={{ fontSize: '0.85rem', color: 'var(--muted)', letterSpacing: '0.05em' }} className='mb-0'>
+          made with love by <a href="https://instagram.com/naaashif" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--rose)', textDecoration: 'none', fontWeight: 600 }}>Nashif</a>
+        </p>
+      </motion.div>
     </motion.div>
   )
 }
