@@ -40,15 +40,15 @@ export default function Card() {
           textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '1.5rem'
         }}
       >
-        {flipped ? 'A message from the heart 💌' : 'Tap the card to open it 👇'}
+        {flipped ? 'A message from the heart' : 'Tap the card to open it'}
       </motion.p>
 
       {/* 3D Flip Card */}
       <div
         onClick={handleFlip}
         style={{
-          width: 'clamp(280px, 85vw, 400px)',
-          height: 'clamp(380px, 55vw, 520px)',
+          width: 'clamp(240px, 70vw, 320px)',
+          height: 'clamp(320px, 45vw, 420px)',
           perspective: '1200px',
           cursor: flipped ? 'default' : 'pointer',
           marginBottom: '2rem',
@@ -75,13 +75,6 @@ export default function Card() {
             boxShadow: '0 20px 60px rgba(232,96,122,0.18), 0 4px 20px rgba(201,168,212,0.2)',
             padding: '2rem',
           }}>
-            <motion.div
-              animate={{ scale: [1, 1.1, 1], rotate: [0, 5, -5, 0] }}
-              transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }}
-              style={{ fontSize: 'clamp(4rem, 15vw, 6rem)', marginBottom: '1.2rem' }}
-            >
-              🎁
-            </motion.div>
             <p style={{
               fontFamily: "'Cormorant Garamond', serif",
               fontSize: 'clamp(1.4rem, 5vw, 1.8rem)',
@@ -90,7 +83,7 @@ export default function Card() {
               A birthday card<br />just for you
             </p>
             <p style={{ marginTop: '1.2rem', fontSize: '0.85rem', color: 'var(--muted)', letterSpacing: '0.05em' }}>
-              tap to open ✨
+              tap to open
             </p>
           </div>
 
@@ -106,25 +99,24 @@ export default function Card() {
             boxShadow: '0 20px 60px rgba(232,96,122,0.15)',
             padding: '2rem', textAlign: 'center',
           }}>
-            <p style={{ fontSize: 'clamp(1.8rem, 6vw, 2.4rem)', marginBottom: '1rem' }}>🌷</p>
+
             <p style={{
               fontFamily: "'Cormorant Garamond', serif",
               fontStyle: 'italic', fontWeight: 300,
               fontSize: 'clamp(1rem, 3.5vw, 1.2rem)',
               color: 'var(--deep)', lineHeight: 1.8, marginBottom: '1.2rem'
             }}>
-              "Happy Birthday, Sis! 🎀<br />
-              You make every ordinary day feel<br />
-              like a celebration. Today the world<br />
-              celebrates <em>you</em> — and you deserve<br />
-              every bit of the joy coming your way."
+              "Happy Birthday, Sis!<br />
+              You are the best sister i can hope for,<br />
+              and we are so lucky to have you<br />
+              I hope your day is as wonderful as you are!"
             </p>
             <p style={{
               fontFamily: "'Dancing Script', cursive",
               fontSize: 'clamp(1.1rem, 4vw, 1.4rem)',
               color: 'var(--rose)', fontWeight: 600
             }}>
-              With all my love 💕
+              With all my love
             </p>
           </div>
         </motion.div>
@@ -146,7 +138,7 @@ export default function Card() {
             position: 'relative', zIndex: 1,
           }}
         >
-          See our memories →
+          Tap to continue →
         </motion.button>
       )}
 

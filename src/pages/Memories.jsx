@@ -4,12 +4,17 @@ import NavDots from '../components/NavDots'
 import FloatingPetals from '../components/FloatingPetals'
 
 const MEMORIES = [
-  { emoji: '👧🏽👧🏽', title: 'Growing Up Together', desc: 'From pillow forts to late-night talks — every chapter has been better with you by my side.', color: '#fde8ee', border: '#f4a0b0' },
-  { emoji: '🎉', title: 'Every Celebration', desc: 'You\'re the first one I call when something good happens, and the one who makes good things great.', color: '#f0e8ff', border: '#c9a8d4' },
-  { emoji: '🤫', title: 'Our Secrets', desc: 'You\'re the keeper of my most embarrassing stories — and somehow you still think I\'m cool.', color: '#fff8e8', border: '#d4a842' },
-  { emoji: '💪🏽', title: 'My Biggest Supporter', desc: 'You\'ve cheered me on through every dream, every stumble, and every ridiculous plan I\'ve ever had.', color: '#e8fff0', border: '#70c9a0' },
-  { emoji: '😂', title: 'The Laughs', desc: 'The kind of laughter that makes your stomach hurt and tears stream down your face — only with you.', color: '#fde8ee', border: '#f4a0b0' },
-  { emoji: '🌟', title: 'Our Future', desc: 'The best memories are still ahead of us. I can\'t wait to make more with you, Sis.', color: '#f0e8ff', border: '#c9a8d4' },
+  { src: '/1.jpg', caption: 'Capturing moments' },
+  { src: '/2.png', caption: 'Always smiling' },
+  { src: '/3.jpg', caption: 'Unforgettable days' },
+  { src: '/4.png', caption: 'Together forever' },
+  { src: '/5.png', caption: 'Making memories' },
+  { src: '/6.png', caption: 'Beautiful times' },
+  { src: '/7.jpg', caption: 'Cherished memories' },
+  { src: '/8.jpg', caption: 'Joyful laughs' },
+  { src: '/9.jpg', caption: 'Golden hours' },
+  { src: '/10.jpg', caption: 'Sweetest moments' },
+  { src: '/11.jpg', caption: 'Endless fun' },
 ]
 
 export default function Memories() {
@@ -24,19 +29,20 @@ export default function Memories() {
       style={{
         minHeight: '100vh',
         background: 'linear-gradient(160deg, #fff8fc 0%, #fffaf8 50%, #f8f8ff 100%)',
-        padding: 'clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem)',
+        padding: 'clamp(2rem, 5vw, 4rem) 0',
         paddingBottom: '6rem',
         position: 'relative',
+        overflowX: 'hidden'
       }}
     >
       <FloatingPetals count={12} />
 
-      <div style={{ maxWidth: '720px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+      <div style={{ position: 'relative', zIndex: 1 }}>
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          style={{ textAlign: 'center', marginBottom: 'clamp(2rem, 5vw, 3.5rem)' }}
+          style={{ textAlign: 'center', marginBottom: 'clamp(2rem, 5vw, 3.5rem)', padding: '0 clamp(1rem, 4vw, 2rem)' }}
         >
           <p style={{ fontSize: '0.75rem', letterSpacing: '0.3em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '0.6rem' }}>
             A lifetime of moments
@@ -49,40 +55,57 @@ export default function Memories() {
             Our Memories Together
           </h1>
           <p style={{ marginTop: '0.8rem', color: 'var(--muted)', fontSize: '0.95rem' }}>
-            The ones that made us <em>us</em> 🌸
+            The ones that made us <em>us</em>
           </p>
         </motion.div>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(clamp(240px, 40vw, 300px), 1fr))',
-          gap: 'clamp(1rem, 3vw, 1.5rem)',
-        }}>
-          {MEMORIES.map((m, i) => (
-            <motion.div
-              key={m.title}
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 * i + 0.3, type: 'spring', stiffness: 120 }}
-              whileHover={{ y: -6, boxShadow: '0 16px 40px rgba(0,0,0,0.1)' }}
-              style={{
-                background: m.color,
-                border: `1.5px solid ${m.border}`,
-                borderRadius: '20px',
-                padding: 'clamp(1.2rem, 3vw, 1.8rem)',
-                boxShadow: '0 4px 20px rgba(0,0,0,0.05)',
-                transition: 'box-shadow 0.3s',
-              }}
-            >
-              <div style={{ fontSize: 'clamp(2rem, 6vw, 2.5rem)', marginBottom: '0.8rem' }}>{m.emoji}</div>
-              <h3 style={{
-                fontFamily: "'Cormorant Garamond', serif",
-                fontSize: 'clamp(1.1rem, 3vw, 1.35rem)',
-                fontWeight: 600, color: 'var(--deep)', marginBottom: '0.5rem'
-              }}>{m.title}</h3>
-              <p style={{ fontSize: 'clamp(0.85rem, 2.5vw, 0.92rem)', color: 'var(--muted)', lineHeight: 1.7 }}>{m.desc}</p>
-            </motion.div>
-          ))}
+        <div style={{ position: 'relative', width: '100%', overflow: 'hidden', padding: '1rem 0 2rem' }}>
+          <motion.div
+            animate={{ x: ['0%', '-50%'] }}
+            transition={{ repeat: Infinity, ease: 'linear', duration: 30 }}
+            style={{ display: 'flex', width: 'max-content' }}
+          >
+            {[0, 1].map((set) => (
+              <div key={set} style={{ display: 'flex', gap: 'clamp(1rem, 3vw, 1.5rem)', paddingRight: 'clamp(1rem, 3vw, 1.5rem)' }}>
+                {MEMORIES.map((m, i) => (
+                  <div key={`${set}-${i}`} style={{
+                    width: 'clamp(240px, 40vw, 320px)',
+                    flexShrink: 0,
+                    borderRadius: '20px',
+                    overflow: 'hidden',
+                    boxShadow: '0 8px 30px rgba(0,0,0,0.08)',
+                    background: 'white',
+                    position: 'relative',
+                    aspectRatio: '3/4'
+                  }}>
+                    <img src={m.src} alt={m.caption} style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      display: 'block'
+                    }} />
+                    <div style={{
+                      position: 'absolute',
+                      bottom: 0, left: 0, right: 0,
+                      background: 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%)',
+                      padding: '2.5rem 1.5rem 1.5rem',
+                      color: 'white',
+                      textAlign: 'center'
+                    }}>
+                      <h3 style={{
+                        fontFamily: "'Cormorant Garamond', serif",
+                        fontSize: '1.25rem',
+                        fontWeight: 400,
+                        margin: 0,
+                        textShadow: '0 2px 4px rgba(0,0,0,0.3)',
+                        letterSpacing: '0.02em'
+                      }}>{m.caption}</h3>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </motion.div>
         </div>
 
         <motion.div
@@ -102,7 +125,7 @@ export default function Memories() {
               boxShadow: '0 6px 24px rgba(232,96,122,0.3)',
             }}
           >
-            Read my birthday wishes →
+            Tap to continue →
           </motion.button>
         </motion.div>
       </div>

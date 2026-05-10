@@ -53,14 +53,7 @@ export default function Landing() {
     >
       <FloatingPetals count={20} />
 
-      <motion.div
-        initial={{ scale: 0, rotate: -10 }}
-        animate={{ scale: 1, rotate: 0 }}
-        transition={{ delay: 0.3, type: 'spring', stiffness: 200 }}
-        style={{ fontSize: 'clamp(3.5rem, 12vw, 6rem)', marginBottom: '1rem', lineHeight: 1 }}
-      >
-        🎂
-      </motion.div>
+
 
       <motion.p
         initial={{ opacity: 0, y: 20 }}
@@ -68,7 +61,7 @@ export default function Landing() {
         transition={{ delay: 0.5 }}
         style={{
           fontFamily: "'DM Sans', sans-serif",
-          fontSize: 'clamp(0.7rem, 2.5vw, 0.85rem)',
+          fontSize: 'clamp(1rem, 2.5vw, 1.2rem)',
           letterSpacing: '0.3em',
           textTransform: 'uppercase',
           color: 'var(--muted)',
@@ -130,7 +123,7 @@ export default function Landing() {
           transition: 'box-shadow 0.2s',
         }}
       >
-        Tap to continue
+        Tap to continue →
       </motion.button>
 
       <NavDots />
