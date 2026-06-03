@@ -52,7 +52,7 @@ export default function Card() {
           perspective: '1200px',
           cursor: flipped ? 'default' : 'pointer',
           marginBottom: '2rem',
-          position: 'relative',
+          position: 'relative', 
           zIndex: 1,
         }}
       >
